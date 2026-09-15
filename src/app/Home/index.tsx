@@ -75,6 +75,22 @@ export function Home() {
       Alert.alert('Erro', 'Não foi possível filtar os itens');
     }
   }
+
+  function handleClear() {
+    Alert.alert('Limpar', 'Deseja limpar a lista?', [
+      { text: 'Não', style: 'cancel' },
+      { text: 'Sim', onPress: onClear() },
+    ]);
+  }
+
+  async function onClear() {
+    try {
+      await itemsStorage.clear();
+      setItems([]);
+    } catch (error) {
+      Alert.alert('Error', 'Não foi possível limpara a lista:' + error);
+    }
+  }
   useEffect(() => {
     itemsByStatus();
   }, [filter]);
@@ -98,7 +114,7 @@ export function Home() {
               onPress={() => setFilter(s)}
             />
           ))}
-          <TouchableOpacity style={styles.clearButton}>
+          <TouchableOpacity style={styles.clearButton} onPress={handleClear}>
             <Text style={styles.clearText}>Limpar</Text>
           </TouchableOpacity>
         </View>
@@ -111,7 +127,7 @@ export function Home() {
           renderItem={({ item }) => (
             <Item
               onStatus={() => console.log('Pressing status button')}
-              onRemove={() => console.log('Pressing remove button')}
+              onRemove={() => handleRemove(item.id)}
               data={item}
             />
           )}
