@@ -53,10 +53,14 @@ export function Home() {
       status: FilterStatus.PENDING,
     };
     await itemsStorage.add(newItem);
-    await getItems();
+    await itemsByStatus();
+
+    Alert.alert('Adicionado', `Adicionado ${description}`);
+    setFilter(FilterStatus.PENDING);
+    setDescription('');
   }
 
-  async function getItems() {
+  async function itemsByStatus() {
     try {
       const response = await itemsStorage.get();
       setItems(response);
@@ -65,8 +69,8 @@ export function Home() {
     }
   }
   useEffect(() => {
-    getItems();
-  }, []);
+    itemsByStatus();
+  }, [filter]);
   return (
     <View style={styles.container}>
       <Image style={styles.image} source={require('@/assets/logo.png')} />
