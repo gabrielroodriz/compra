@@ -37,9 +37,16 @@ async function add(newItem: ItemStorage): Promise<ItemStorage[]> {
   await save(updatedItems);
   return updatedItems;
 }
+
+async function remove(id: string) {
+  const items = await get();
+  const updateItems = items.filter(item => item.id !== id);
+  await save(updateItems);
+}
 export const itemsStorage = {
   get,
   getByStatus,
   save,
   add,
+  remove,
 };

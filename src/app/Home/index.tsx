@@ -59,7 +59,14 @@ export function Home() {
     setFilter(FilterStatus.PENDING);
     setDescription('');
   }
-
+  async function handleRemove(id: string) {
+    try {
+      await itemsStorage.remove(id);
+      await itemsByStatus();
+    } catch (error) {
+      Alert.alert('Error', `Não foi possível remover: ${error}`);
+    }
+  }
   async function itemsByStatus() {
     try {
       const response = await itemsStorage.get();
