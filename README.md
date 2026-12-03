@@ -1,56 +1,48 @@
-# Orçamentos de Serviços
+# 🛒 Comprar: lista de compras
 
-Aplicativo mobile para criação e gerenciamento de orçamentos de serviços. Desenvolvido como projeto de estudos em React Native com Expo.
-
-## Sobre o projeto
-
-O app permite que prestadores de serviço gerenciem seus orçamentos de forma prática: criando propostas com informações do cliente, adicionando itens de serviço com valores, aplicando descontos e acompanhando o status de cada orçamento.
+App mobile de lista de compras feito em **React Native + Expo** com **TypeScript**. Você adiciona itens, filtra por status (pendente / comprado) e a lista continua salva mesmo depois de fechar o app.
 
 ## Funcionalidades
 
-- Criação de orçamentos com dados do cliente e título do serviço
-- Adição de múltiplos itens com descrição, quantidade e preço unitário
-- Cálculo automático de subtotal, desconto e total
-- Filtro e ordenação por status
-- Duplicação de orçamentos existentes
-- Persistência local com AsyncStorage
-- Controle de status: Rascunho, Enviado, Aprovado e Recusado
+- Adicionar itens à lista
+- Filtrar a lista por status (**pendente** / **comprado**)
+- Remover itens
+- Persistência local com **AsyncStorage**, sem precisar de back-end
+
+**Em andamento:** alternar o status do item com um toque e limpar a lista inteira.
 
 ## Tecnologias
 
-- [React Native](https://reactnative.dev/)
-- [Expo](https://expo.dev/) ~57
-- [TypeScript](https://www.typescriptlang.org/)
+- React Native + Expo
+- TypeScript
 - AsyncStorage
+- Lucide Icons (`lucide-react-native`)
 
-## Como executar
+## Destaques técnicos
 
-**Pré-requisitos:** Node.js e Expo CLI instalados.
+- **Camada de storage isolada** (`src/storage/itemsStorage.ts`): as telas não falam direto com o AsyncStorage, o que facilita trocar por uma API no futuro
+- **Componentes reutilizáveis** (`Button`, `Input`, `Filter`, `Item`, `StatusIcon`), cada um com seu próprio arquivo de estilos
+- Status tipado com `enum` (`FilterStatus`)
 
-```bash
-# Instalar dependências
-npm install
-
-# Iniciar o projeto
-npx expo start
-```
-
-Escaneie o QR code com o aplicativo **Expo Go** (Android ou iOS) ou rode em um emulador.
-
-## Estrutura do projeto
+## Estrutura
 
 ```
 src/
-├── app/
-│   └── Home/          # Tela principal
-├── components/
-│   ├── Button/
-│   ├── Filter/
-│   └── Input/
-├── assets/            # Imagens e ícones
-└── types/             # Tipagens TypeScript
+├── app/Home/        # Tela principal
+├── components/      # Button, Input, Filter, Item, StatusIcon
+├── storage/         # Persistência (AsyncStorage)
+└── types/           # Tipagens
 ```
+
+## Como rodar
+
+```bash
+npm install
+npx expo start
+```
+
+Escaneie o QR code com o **Expo Go** ou rode em um emulador Android/iOS.
 
 ## Licença
 
-Este projeto está sob a licença MIT.
+MIT
